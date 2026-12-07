@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import getProducts from "./components/getProducts";
 import "./styles/store.css";
 
-export default function Store() {
+export default function Store({ onSelect }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
-  function handleClick() {}
 
   useEffect(() => {
     async function fetchProducts() {
@@ -29,12 +27,15 @@ export default function Store() {
     <>
       {loading && <p>Loading</p>}
       {error && <p>{error}</p>}
-      {products.map(({ id, title, image }) => {
+      {products.map(({ id, title, image, price }) => {
         return (
-          <div key={id}>
+          <div className="card" key={id}>
             <p>{title}</p>
+            <p>{price}$</p>
             <img src={image} alt={title} />
-            <button onClick={handleClick}>Add to cart</button>
+            <button onClick={() => onSelect({ id, title, price })}>
+              Add to cart
+            </button>
           </div>
         );
       })}
