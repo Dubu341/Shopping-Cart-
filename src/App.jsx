@@ -25,7 +25,17 @@ const App = () => {
   }, []);
 
   function handleClick(product) {
-    setCart((prev) => prev.concat(product));
+    setCart((prev) => {
+      if (prev.some((item) => item.id === product.id)) {
+        return prev.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      } else {
+        return prev.concat({ ...product, quantity: 1 })
+      }
+    });
   }
   console.log(cart);
 
