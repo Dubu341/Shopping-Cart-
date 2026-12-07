@@ -1,22 +1,42 @@
-import "./App.css";
-
-// App.jsx
-
-import { useState } from "react";
-
+import "./styles/App.css";
+import Store from "./Store";
+import { useState, useEffect } from "react";
+import getProducts from "./components/getProducts";
 const App = () => {
-  const [heading, setHeading] = useState("Magnificent Monkeys");
+  const [cart, setCart] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const clickHandler = () => {
-    setHeading("Radical Rhinos");
-  };
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const data = await getProducts("https://fakestoreapi.com/products");
+        setProducts(data);
+        setError(null);
+      } catch (err) {
+        setError(err.message);
+        setProducts([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProducts();
+  }, []);
+
+  function handleClick(product) {
+    setCart((prev) => prev.concat(product));
+  }
+  console.log(cart);
 
   return (
     <>
-      <button type="button" onClick={clickHandler}>
-        Click Me
-      </button>
-      <h1>{heading}</h1>
+      <Store
+        products={products}
+        loading={loading}
+        error={error}
+        onSelect={handleClick}
+      />
     </>
   );
 };
