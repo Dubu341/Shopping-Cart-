@@ -29,11 +29,11 @@ const App = () => {
       if (prev.some((item) => item.id === product.id)) {
         return prev.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, quantity: item.quantity + product.quantity }
             : item,
         );
       } else {
-        return prev.concat({ ...product, quantity: 1 })
+        return prev.concat(product);
       }
     });
   }
