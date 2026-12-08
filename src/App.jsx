@@ -28,7 +28,11 @@ const App = () => {
   }, []);
   return (
     <>
-      <Link to="/store">store </Link>
+      <nav>
+        <Link to="/">Homepage</Link>
+        <Link to="/store">Store </Link>
+        <Link to="/cart">Cart</Link>
+      </nav>
       <Outlet context={{ cart, setCart, products, loading, error }} />
     </>
   );
