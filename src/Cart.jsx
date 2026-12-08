@@ -1,7 +1,13 @@
 import { useOutletContext } from "react-router";
 import CartProduct from "./components/cartProduct";
+
 export default function Cart() {
   const { cart, setCart } = useOutletContext();
+
+  const totalPrice = cart.reduce(
+    (acc, product) => acc + product.price * product.quantity,
+    0,
+  );
 
   function increment(productId) {
     setCart((prev) => {
@@ -30,17 +36,20 @@ export default function Cart() {
 
   return cart.map(({ id, title, image, price, quantity }) => {
     return (
-      <CartProduct
-        key={id}
-        id={id}
-        quantity={quantity}
-        title={title}
-        image={image}
-        price={price}
-        increment={increment}
-        decrement={decrement}
-        deleteProduct={handleDelete}
-      />
+      <>
+        <CartProduct
+          key={id}
+          id={id}
+          quantity={quantity}
+          title={title}
+          image={image}
+          price={price}
+          increment={increment}
+          decrement={decrement}
+          deleteProduct={handleDelete}
+        />
+        <p>Total: {totalPrice.toFixed(2)}$</p>
+      </>
     );
   });
 }

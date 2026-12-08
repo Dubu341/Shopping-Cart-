@@ -16,7 +16,7 @@ export default function CartProduct({
       <button onClick={() => decrement(id)}>minus</button>
       <p>{quantity}</p>
       <button onClick={() => increment(id)}>plus</button>
-      <p>{totalPrice}$</p>
+      <p>{totalPrice.toFixed(2)}$</p>
       <button onClick={() => deleteProduct(id)}>delete</button>
     </div>
   );
