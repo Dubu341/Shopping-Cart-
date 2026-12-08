@@ -1,1 +1,46 @@
-export default function Cart(){}
+import { useOutletContext } from "react-router";
+import CartProduct from "./components/cartProduct";
+export default function Cart() {
+  const { cart, setCart } = useOutletContext();
+
+  function increment(productId) {
+    setCart((prev) => {
+      return prev.map((item) =>
+        item.id === productId ? { ...item, quantity: item.quantity + 1 } : item,
+      );
+    });
+  }
+  function decrement(productId) {
+    const product = cart.find((item) => item.id === productId);
+    if (product?.quantity <= 1) handleDelete(productId);
+    else {
+      setCart((prev) => {
+        return prev.map((item) =>
+          item.id === productId
+            ? { ...item, quantity: item.quantity - 1 }
+            : item,
+        );
+      });
+    }
+  }
+
+  function handleDelete(productId) {
+    setCart((prev) => prev.filter((item) => item.id !== productId));
+  }
+
+  return cart.map(({ id, title, image, price, quantity }) => {
+    return (
+      <CartProduct
+        key={id}
+        id={id}
+        quantity={quantity}
+        title={title}
+        image={image}
+        price={price}
+        increment={increment}
+        decrement={decrement}
+        deleteProduct={handleDelete}
+      />
+    );
+  });
+}
