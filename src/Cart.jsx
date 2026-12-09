@@ -15,22 +15,27 @@ export default function Cart() {
     setCart((prev) => prev.filter((item) => item.id !== productId));
   }
 
-  return cart.map(({ id, title, image, price, quantity }) => {
-    return (
-      <>
-        <CartProduct
-          key={id}
-          id={id}
-          quantity={quantity}
-          title={title}
-          image={image}
-          price={price}
-          increment={() => increment(id, setCart)}
-          decrement={() => decrement(id, setCart, handleDelete, cart)}
-          deleteProduct={handleDelete}
-        />
-        <p>Total: {totalPrice.toFixed(2)}$</p>
-      </>
-    );
-  });
+  return (
+    <>
+      {cart.length === 0 && <p>Your cart is empty</p>}
+      {cart.map(({ id, title, image, price, quantity }) => {
+        return (
+          <>
+            <CartProduct
+              key={id}
+              id={id}
+              quantity={quantity}
+              title={title}
+              image={image}
+              price={price}
+              increment={() => increment(id, setCart)}
+              decrement={() => decrement(id, setCart, handleDelete, cart)}
+              deleteProduct={handleDelete}
+            />
+            <p>Total: {totalPrice.toFixed(2)}$</p>
+          </>
+        );
+      })}
+    </>
+  );
 }
