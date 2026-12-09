@@ -29,13 +29,13 @@ export default function Cart() {
               image={image}
               price={price}
               increment={() => increment(id, setCart)}
-              decrement={() => decrement(id, setCart, handleDelete, cart)}
-              deleteProduct={handleDelete}
+              decrement={() => decrement(id, setCart)}
+              deleteProduct={() => handleDelete(id)}
             />
-            <p>Total: {totalPrice.toFixed(2)}$</p>
           </>
         );
       })}
+      <p>Total: {totalPrice.toFixed(2)}$</p>
     </>
   );
 }

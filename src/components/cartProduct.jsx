@@ -1,5 +1,4 @@
 export default function CartProduct({
-  id,
   title,
   price,
   quantity,
@@ -13,11 +12,11 @@ export default function CartProduct({
     <div className="card">
       <img src={image} alt={title} />
       <p>{title}</p>
-      <button onClick={() => decrement(id)}>minus</button>
+      <button onClick={decrement}>minus</button>
       <p>{quantity}</p>
-      <button onClick={() => increment(id)}>plus</button>
+      <button onClick={increment}>plus</button>
       <p>{totalPrice.toFixed(2)}$</p>
-      <button onClick={() => deleteProduct(id)}>delete</button>
+      <button onClick={deleteProduct}>delete</button>
     </div>
   );
 }
