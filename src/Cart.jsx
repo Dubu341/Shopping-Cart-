@@ -28,8 +28,8 @@ export default function Cart() {
               title={title}
               image={image}
               price={price}
-              increment={() => increment(id, setCart)}
-              decrement={() => decrement(id, setCart)}
+              increment={() => setCart((prev) => increment(prev, id))}
+              decrement={() => setCart((prev) => decrement(prev, id))}
               deleteProduct={() => handleDelete(id)}
             />
           </>
