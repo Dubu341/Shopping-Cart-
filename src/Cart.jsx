@@ -1,5 +1,7 @@
 import { useOutletContext } from "react-router";
 import CartProduct from "./components/cartProduct";
+import increment from "./components/increment";
+import decrement from "./components/decrement";
 
 export default function Cart() {
   const { cart, setCart } = useOutletContext();
@@ -8,27 +10,6 @@ export default function Cart() {
     (acc, product) => acc + product.price * product.quantity,
     0,
   );
-
-  function increment(productId) {
-    setCart((prev) => {
-      return prev.map((item) =>
-        item.id === productId ? { ...item, quantity: item.quantity + 1 } : item,
-      );
-    });
-  }
-  function decrement(productId) {
-    const product = cart.find((item) => item.id === productId);
-    if (product?.quantity <= 1) handleDelete(productId);
-    else {
-      setCart((prev) => {
-        return prev.map((item) =>
-          item.id === productId
-            ? { ...item, quantity: item.quantity - 1 }
-            : item,
-        );
-      });
-    }
-  }
 
   function handleDelete(productId) {
     setCart((prev) => prev.filter((item) => item.id !== productId));
@@ -44,8 +25,8 @@ export default function Cart() {
           title={title}
           image={image}
           price={price}
-          increment={increment}
-          decrement={decrement}
+          increment={() => increment(id, setCart)}
+          decrement={() => decrement(id, setCart, handleDelete, cart)}
           deleteProduct={handleDelete}
         />
         <p>Total: {totalPrice.toFixed(2)}$</p>
