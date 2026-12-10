@@ -20,7 +20,7 @@ export default function Store() {
   }
   console.log(cart);
   return (
-    <>
+    <div className="container">
       {loading && <p>Loading</p>}
       {error && <p>{error}</p>}
       {products.map(({ id, title, image, price }) => {
@@ -35,6 +35,6 @@ export default function Store() {
           />
         );
       })}
-    </>
+    </div>
   );
 }

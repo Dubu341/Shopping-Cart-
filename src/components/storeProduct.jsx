@@ -23,11 +23,19 @@ export default function Product({ id, title, price, image, onSelect }) {
   }
 
   return (
-    <div className="card">
-      <p>{title}</p>
-      <img src={image} alt={title} />
-      <div>
-        <p>{price}$</p>
+    <article className="product-card">
+      <div className="product-image-wrap">
+        <img className="product-image" src={image} alt={title} />
+      </div>
+      <div className="product-info">
+        <h2 className="product-title">{title}</h2>
+        <p className="product-price">${price}</p>
+        {/* new Intl.NumberFormat('en-US', { 
+  style: 'currency', 
+  currency: 'USD' 
+}).format(49.99); for futurerevision */}
+      </div>
+      <div className="product-actions">
         <label>
           <input
             type="number"
@@ -41,6 +49,6 @@ export default function Product({ id, title, price, image, onSelect }) {
         </label>
         <button onClick={handleClick}>Add to cart</button>
       </div>
-    </div>
+    </article>
   );
 }
