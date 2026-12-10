@@ -1,4 +1,5 @@
 import pageSvg from "/src/assets/homepage.svg";
+import "./styles/homepage.css";
 export default function Homepage() {
-  return <img src={pageSvg} alt="" />;
+  return <img className="homepageImage" src={pageSvg} alt="" />;
 }

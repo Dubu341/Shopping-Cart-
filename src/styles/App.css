@@ -1,0 +1,64 @@
+body {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  box-shadow: 0px 10px 24px -7px #727272;
+  background: #ffffff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.tab {
+  padding: 0.75rem 0.5rem;
+  text-decoration: none;
+  color: #000000;
+}
+
+.tab:hover,
+.tab:focus-visible,
+.tab.active {
+  text-decoration: underline;
+}
+
+.cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  position: relative;
+  margin-left: auto;
+}
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.1rem;
+  padding: 0 0.3rem;
+  border-radius: 10px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.7rem;
+  line-height: 1.1rem;
+  text-align: center;
+}
