@@ -4,6 +4,7 @@ import increment from "./components/increment";
 import decrement from "./components/decrement";
 import { Link } from "react-router";
 import "./styles/cart.css";
+import changeQuantity from "./components/changeQuantity";
 
 export default function Cart() {
   const { cart, setCart } = useOutletContext();
@@ -49,6 +50,9 @@ export default function Cart() {
                   price={price}
                   increment={() => setCart((prev) => increment(prev, id))}
                   decrement={() => setCart((prev) => decrement(prev, id))}
+                  changeQuantity={(newQuantity) =>
+                    setCart((prev) => changeQuantity(prev, id, newQuantity))
+                  }
                   deleteProduct={() => handleDelete(id)}
                   setCart={setCart}
                 />

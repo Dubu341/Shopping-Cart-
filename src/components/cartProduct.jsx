@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { MinusIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 export default function CartProduct({
-  id,
   title,
   price,
   quantity,
@@ -9,7 +8,7 @@ export default function CartProduct({
   increment,
   decrement,
   deleteProduct,
-  setCart,
+  changeQuantity,
 }) {
   const [inputValue, setInputValue] = useState(null);
   const totalPrice = price * quantity;
@@ -20,11 +19,7 @@ export default function CartProduct({
 
     const quant = Number(input);
     if (input !== "" && Number.isInteger(quant) && quant >= 1) {
-      setCart((prev) =>
-        prev.map((item) =>
-          item.id === id ? { ...item, quantity: quant } : item,
-        ),
-      );
+      changeQuantity(quant);
     }
   }
 
