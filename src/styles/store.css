@@ -13,15 +13,15 @@
   overflow: hidden;
 }
 
-.product-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.product-image-wrap {
+  padding: 1rem;
 }
 
-.product-image-wrap {
+.product-image {
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
-  padding: 1rem;
+  object-fit: contain;
 }
 
 .product-info {
@@ -50,16 +50,6 @@
   gap: 0.5rem;
   padding: 1rem;
 }
-
-.product-actions input {
-  width: 4.5rem;
-}
-
-.product-actions button {
-  flex: 1;
-}
-
-
 
 .product-actions input {
   width: 4.5rem;
