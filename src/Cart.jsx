@@ -31,6 +31,7 @@ export default function Cart() {
               increment={() => setCart((prev) => increment(prev, id))}
               decrement={() => setCart((prev) => decrement(prev, id))}
               deleteProduct={() => handleDelete(id)}
+              setCart={setCart}
             />
           </>
         );
