@@ -38,6 +38,7 @@ export default function CartProduct({
             <MinusIcon className="icon" />
           </button>
           <input
+            aria-label="Quantity"
             type="number"
             name="quantity"
             min="1"

@@ -38,6 +38,7 @@ export default function Product({ id, title, price, image, onSelect }) {
       <div className="product-actions">
         <label>
           <input
+            aria-label="Quantity"
             type="number"
             name="quantity"
             min="1"
